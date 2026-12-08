@@ -1,6 +1,6 @@
 # Báo cáo thí nghiệm BB84 (QKD)
 
-**Trạng thái:** kết quả được sinh từ mô phỏng; chờ thành viên khác review.
+**Trạng thái:** kết quả mô phỏng đã được tái tính từ 140 raw CSV ngày 08/12/2026; vẫn chờ thành viên khác review khoa học.
 **Phạm vi:** mô phỏng BB84 giáo dục dạng bit/basis; không phải triển khai QKD hoặc khóa bí mật an toàn.
 
 ## Mục tiêu và phương pháp
@@ -113,6 +113,14 @@ trong loss sweep có QBER 0 do Eve và channel noise bằng 0.
   analysis của một run riêng chỉ tạo 2 hình khả dụng.
 - Kiểm tra CSV: 140 run ID và seed duy nhất; mỗi row có `received + lost = n_signals`,
   `error_bits <= sifted_bits <= received_signals`, các fraction/QBER khớp công thức.
+
+## Đối chiếu độc lập ngày 08/12/2026
+
+Đọc chỉ cohort `data/raw/qkd_20261019T1509*.csv` (140 file), không sinh hoặc sửa dữ liệu. Tái tính từ raw xác nhận 140 row, một schema, 14 setting × 10 trial, không thiếu trường bắt buộc, không trùng run ID/seed/configuration và không có sai lệch ở các bất biến số đếm, QBER hoặc sifted fraction. Mean và sample SD trong các bảng Eve, noise và loss ở trên khớp khi làm tròn 6 chữ số.
+
+Notebook tái lập và biểu đồ đối chiếu là [bb84_cohort_review.ipynb](./bb84_cohort_review.ipynb). Các cell được kiểm tra bằng `.venv` Python 3.14.2; công cụ notebook VS Code không render output trong phiên rà soát, vì vậy người dùng cần mở và chạy notebook để xem hình inline.
+
+**Giới hạn review:** CSV không ghi commit/hash của code producer. Đối chiếu này xác nhận tính nhất quán số học và khả năng tái tính bảng, không xác nhận provenance mã, không thay thế review độc lập của mô hình/nguồn học thuật, và không biến mô phỏng cổ điển thành bằng chứng về QKD vật lý hay khóa bí mật an toàn.
 
 ## Schema, provenance và lưu trữ
 

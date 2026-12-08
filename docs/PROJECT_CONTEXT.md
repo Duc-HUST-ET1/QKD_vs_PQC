@@ -1,6 +1,18 @@
 # Ngữ cảnh tiếp quản QKD_vs_PQC
 
-**Cập nhật ngày 27/11/2026 cho Nhóm 12, học phần Lý thuyết mật mã, Đại học Bách khoa Hà Nội.** Đề tài *Quantum Key Distribution versus Post-Quantum Cryptography: Security Models and System Trade-offs* xem xét ba câu hỏi liên quan đến giả định bảo mật, hiệu năng có thể đo khi thiết lập khóa và yêu cầu hạ tầng triển khai. Repository cung cấp một mô phỏng BB84 cổ điển và một benchmark primitive ML-KEM-768. Đọc [quy tắc làm việc](../AGENTS.md), [phạm vi](PROJECT_SCOPE.md) và [mốc tuần 11](PROGRESS_LOG.md) trước khi tiếp tục.
+**Cập nhật ngày 08/12/2026 cho Nhóm 12, học phần Lý thuyết mật mã, Đại học Bách khoa Hà Nội.** Đề tài *Quantum Key Distribution versus Post-Quantum Cryptography: Security Models and System Trade-offs* xem xét ba câu hỏi liên quan đến giả định bảo mật, hiệu năng có thể đo khi thiết lập khóa và yêu cầu hạ tầng triển khai. Repository cung cấp một mô phỏng BB84 cổ điển và một benchmark primitive ML-KEM-768. Đọc [quy tắc làm việc](../AGENTS.md), [phạm vi](PROJECT_SCOPE.md) và [nhật ký tiến độ](PROGRESS_LOG.md) trước khi tiếp tục.
+
+## Trạng thái tiếp quản ngày 08/12/2026
+
+- Checkout là `feature/qkd` tại `5e54b6f`, khớp `origin/feature/qkd`; `origin/main` ở `1a2869b` (đã merge PR #11). Worktree sạch trước khi bắt đầu phiên rà soát này.
+- GitHub không có PR đang mở tại thời điểm kiểm tra. Không có commit hoặc push mới trong phiên này.
+- Nhánh `origin/10_11_completing-project` ở `aae3d72` còn giữ thay đổi trên nền `024669e`; nó đứng trước các tích hợp PR #10/#11 nên không được coi là nhánh đã sẵn sàng nhập.
+- Đã tái tính cohort BB84 `qkd_20261019T1509*.csv`: 140 file/row, 14 setting × 10 trial, một schema, không thiếu trường bắt buộc, không trùng run ID/seed/configuration và không sai công thức đếm/QBER/sifted fraction. Các mean/SD trong báo cáo BB84 khớp khi làm tròn. Xem [đối chiếu cohort BB84](../reports/bb84_cohort_review.ipynb).
+- Notebook có 3 code cell đã kiểm tra bằng Python 3.14.2 trong `.venv`; công cụ thực thi cell VS Code không khả dụng trong phiên, nên notebook chưa lưu output/biểu đồ đã render. Mở và chạy notebook trong VS Code để hiển thị hình.
+- Backend ML-KEM thật đã được kiểm chứng với `pqcrypto 1.0.0`: capability check và shared-secret round trip đạt. Run `mlkem_20261208T144927_f18a565f` có 50 warm-up và 1.000 mẫu/thao tác trên Python 3.14.2, Windows 10 build 19043. Median/p95 nearest-rank (µs): key generation 55,2/66,9; encapsulation 66,7/82,1; decapsulation 85,9/102,3. Tính lại từ 3.000 latency rows khớp CSV; raw file còn local và bị ignore.
+- Test suite sau khi cài extra ML-KEM đạt **75 passed, 0 skipped**. Kết quả benchmark này không so sánh trực tiếp với cohort lịch sử `pqcrypto 0.4.0`/Python 3.13.14/Windows build 26200 do khác backend/runtime/platform; không kết luận có cải thiện hiệu năng.
+
+**Việc còn mở:** (1) review khoa học độc lập BB84/threat model — tái tính dữ liệu không thay thế review này; (2) nếu cần đối chiếu phiên bản ML-KEM, chạy thiết kế so sánh cùng môi trường và lưu raw; (3) hoàn thiện provenance cho CSV comparison/PNG cũ và thống nhất artifact được chia sẻ. Không diễn giải primitive latency thành handshake hoặc hiệu năng đầu-cuối.
 
 ## Nhóm và phân công
 
@@ -35,7 +47,7 @@ Trang bìa báo cáo tuần 1 của Nhóm 12 ghi Trần Anh Đức, Đỗ Phươ
 - Remote `feature/qkd` ở `146687f`, đi trước remote main một commit. Nhánh này lưu báo cáo 24/11, mã tách timing BB84 theo run ID, phân nhóm ML-KEM theo môi trường, khử trùng mẫu, đổi nhãn BB84 và test hồi quy. Checkout hiện tại chưa chứa các sửa đổi đó. [Diff so với main](https://github.com/Duc-HUST-ET1/QKD_vs_PQC/compare/c8166f7...146687f)
 - Remote `feature/system-tradeoffs` ở `66e687c`. Commit này gỡ 21 đường dẫn `.pytest-tmp/` khỏi Git trên nhánh ngày 27/11, sau head của PR #10. Trên checkout hiện tại Git theo dõi 4 comparison CSV và 4 PNG. Raw CSV, bảng mới và hình sinh thêm mặc định bị ignore. Clone mới cần nguồn dữ liệu riêng để kiểm lại các số dưới đây.
 
-## Kết quả đã xác minh trong checkout
+## Kết quả đã xác minh trong checkout ngày 27/11
 
 **BB84.** Có 10 raw CSV. Đối chiếu từng dòng theo `error_bits / sifted_bits` và `sifted_bits / n_signals` khớp QBER và sifted fraction đã lưu. Hai run dưới đây dùng cùng seed 42, 100.000 tín hiệu, noise 0,01, Eve/loss 0, simulator 0.1.0, Python 3.13.14, Windows build 26200. Mỗi run nhận 100.000 tín hiệu, giữ 49.990 bit và có 484 bit lỗi. QBER bằng 0,009681936387277455, sifted fraction bằng 0,4999. Đây là một kết quả mô phỏng xác định và hai quan sát thời gian vòng lặp.
 

@@ -19,3 +19,6 @@ benchmark ML-KEM-768 đầu tiên có CSV raw, các vấn đề phát hiện và
 
 [Báo cáo tiến độ tuần 17–24/11/2026](PROGRESS_REPORT_2026-11-24.md) tổng hợp thay đổi,
 kiểm thử, mức độ đáp ứng câu hỏi nghiên cứu và các việc còn mở tại commit `c8166f7`.
+
+[Báo cáo tiến độ ngày 08/12/2026](PROGRESS_REPORT_2026-12-08.md) cập nhật đối chiếu cohort BB84,
+benchmark ML-KEM-768 mới, kiểm thử và các giới hạn/việc còn mở tại checkout `5e54b6f`.
