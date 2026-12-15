@@ -88,7 +88,7 @@ riêng và không tính mean chung. Các run trùng seed/cấu hình chỉ đư�
 deterministic; timing simulator giữ các `run_id` khác nhau vì mỗi lần thực thi là một phép đo runtime
 mới, nhưng bỏ bản export lặp cùng `run_id`.
 Kết quả batch đã quan sát được và các giới hạn được ghi tại
-[reports/QKD_BB84_EXPERIMENT.md](../reports/QKD_BB84_EXPERIMENT.md); báo cáo đang chờ review.
+[reports/QKD_BB84_EXPERIMENT.md](../reports/QKD_BB84_EXPERIMENT.md); được tái tính từ raw và có AI desk review ngày 15/12/2026 theo ủy quyền chủ dự án. Phạm vi review không phải human peer review hay security audit.
 
 ## Experiment B — ML-KEM-768
 

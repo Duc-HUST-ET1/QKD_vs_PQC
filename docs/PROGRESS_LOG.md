@@ -1,5 +1,58 @@
 # Nhật ký tiến độ QKD_vs_PQC
 
+## Mốc tuần 09–15/12/2026
+
+**Báo cáo tuần 09–15/12:** [báo cáo tiến độ tuần](../reports/PROGRESS_REPORT_2026-12-15.md). Trong kỳ xác nhận hoạt động rà soát tài liệu và provenance vào 15/12; benchmark/test gần nhất vẫn là bằng chứng ngày 08/12, không chạy mới trong kỳ.
+
+**Đã đối chiếu câu hỏi nghiên cứu với README, cập nhật trạng thái Git/PR và rà theo năm workstream.** Câu hỏi dự án vẫn có ba phần: khác biệt giả định bảo mật; hiệu năng thiết lập khóa có thể đo; và ảnh hưởng của yêu cầu hạ tầng đến mức phù hợp triển khai. Không có dữ liệu mới về benchmark hay raw CSV trong lần cập nhật tài liệu này.
+
+### Bằng chứng và trạng thái hiện tại
+
+| Hạng mục | Trạng thái ngày 15/12 | Giới hạn / việc tiếp theo |
+|---|---|---|
+| README và câu hỏi nghiên cứu | README diễn đạt một câu hỏi tổng hợp, được phân rã thành ba trục: security assumptions, measurable key-establishment performance, deployment infrastructure/suitability. Phạm vi hiện tại trả lời bằng threat model định tính, mô phỏng BB84 cổ điển, latency primitive ML-KEM và phân tích trade-off. | Không có phép đo chung để xếp hạng QKD/PQC; không có handshake mạng, physical key rate hay đánh giá site/cost/distance. |
+| Git và PR | Checkout `feature/qkd` = `origin/feature/qkd` tại `1413a62ac644cf9776942b3516054cb41d613f29`; `origin/main` tại `1a2869b`. Worktree ban đầu có các thay đổi tài liệu chưa commit từ lượt rà soát trước trong cùng phiên; không có thay đổi code/data. GitHub PR search trả về 0 PR mở. Các remote feature branches của workstream đều ancestry của checkout hiện tại. | `origin/10_11_completing-project` tại `aae3d72` chưa được hợp nhất và nằm trên lịch sử cũ; không cherry-pick/merge khi chưa review diff. Không commit/push trong lần này. |
+| Artifact tracked | `git ls-files` cho thấy không còn `.pytest-tmp/`; còn bốn comparison CSV và bốn PNG tracked. Đã tạo kiểm kê SHA-256, Git history và tình trạng raw source. | Chính sách theo chỉ đạo chủ dự án: giữ nguyên artifact; không dùng historical metrics thiếu raw/config đầy đủ trong kết quả hiện hành. Các file mới cần manifest provenance. |
+| BB84 / Thành viên 1 | Code, sweep, zero-sift handling, schema, tests và tài liệu đã có; cohort 140 CSV và các bảng được tái tính, đối chiếu ngày 08/12. AI desk review 15/12 kiểm tra công thức theo operation order và ranh giới claim. | CSV không lưu hash producer; review là review tài liệu do Codex thực hiện theo yêu cầu chủ dự án, không phải human peer review/security audit. Không cần thêm peer review để trả lời phạm vi hiện tại. |
+| ML-KEM / Thành viên 2 | Ngày 08/12 xác minh `pqcrypto 1.0.0`, capability check, shared-secret round trip và benchmark 50 warm-up × 1.000 mẫu/thao tác; suite khi đó 75 passed, 0 skipped. | Raw run bị ignore và local; không so sánh hiệu năng với cohort khác backend/runtime/platform. |
+| Analysis / Thành viên 3 | Code/test phân tích và notebook đối chiếu cohort có trong HEAD; số tổng hợp BB84 khớp đến 6 chữ số thập phân. Kiểm kê provenance đã phân loại cả 4 CSV và 4 PNG tracked; historical metrics thiếu raw được loại khỏi so sánh chính. | Không render notebook vì báo cáo so sánh không cần output inline; chỉ thực hiện nếu cần phát hành notebook có chart hiển thị sẵn. |
+| Threat model / Thành viên 4 | Threat model và references phân biệt mô hình giáo dục, giả định tính toán, authenticated classical channel, authentication peer, evidence labels và giới hạn. Desk review ngày 15/12 đối chiếu công thức và kiểm tra FIPS 203, SP 800-227, Shor–Preskill ở nguồn sơ cấp. | Phạm vi desk review không bao gồm kiểm toán an ninh; FIPS errata cần kiểm tra trước khi trích thông số chi tiết của tiêu chuẩn. |
+| Integration / Thành viên 5 | Config, CSV interfaces, CLI status, pipeline và tests đã có bằng chứng 75 passed, 0 skipped tại 08/12; docs được cập nhật đến HEAD 08/12. README liên kết báo cáo so sánh và audit provenance. | Không chạy lại test trong đợt rà soát tài liệu này. Không có integration blocker mở cho phạm vi so sánh hiện tại. |
+
+### Trạng thái câu hỏi nghiên cứu
+
+| Trục | Kết luận được hỗ trợ hiện tại | Chưa trả lời |
+|---|---|---|
+| Giả định bảo mật | BB84 mô hình hóa bit/basis, intercept-resend, bit flip và loss; ML-KEM dựa trên giả định tính toán module-lattice. Cả hai đều cần controls/protocol ở ngoài primitive để xác thực danh tính và bảo vệ endpoint. | Không phải security proof/audit; không có kiểm thử tấn công implementation, endpoint hoặc tích hợp ứng dụng. |
+| Hiệu năng thiết lập khóa | Có runtime simulator và latency riêng cho keygen/encapsulation/decapsulation ở các môi trường được ghi rõ. | Chưa đo cùng đại lượng end-to-end, handshake, mạng, physical secret-key rate hay phép so sánh công bằng chung. |
+| Hạ tầng / suitability | Threat model mô tả yêu cầu định tính: QKD cần quantum channel và authenticated classical channel; ML-KEM chạy trên hạ tầng tính toán cổ điển nhưng vẫn cần protocol authentication và key management. | Không có số liệu site, cost, distance, throughput thực tế, vận hành hay tiêu chí quyết định cho deployment cụ thể. |
+
+**Thay đổi so với mốc 08/12:** chỉ bổ sung bản bàn giao hiện hành và rà tình trạng Git/PR/nhánh cùng danh sách artifact được theo dõi. Không thay đổi code, schema, config, dữ liệu hoặc kết quả thí nghiệm. `git diff --check` được dùng để kiểm tra tài liệu; không chạy tests/benchmark trong đợt này.
+
+**Trạng thái hoàn tất phạm vi hiện tại:** đã soạn báo cáo so sánh QKD/PQC, hoàn thành AI desk review theo ủy quyền của chủ dự án, và kiểm kê/hash/phân loại artifact lịch sử. Không có việc bắt buộc còn mở để trả lời câu hỏi nghiên cứu hiện hành. Benchmark cùng môi trường, render notebook và review con người là lựa chọn chỉ khi có yêu cầu mở rộng sau này.
+
+## Mốc rà soát ngày 08/12/2026
+
+**Đã tái kiểm tra cohort BB84 140 trial và chạy benchmark ML-KEM thật trên backend `pqcrypto 1.0.0`.** CSV BB84 hiện có được đọc chỉ-đọc; một raw CSV ML-KEM mới được sinh theo cấu hình mặc định và kiểm tra lại thống kê. Việc này hoàn thành đối chiếu số liệu cho hai workstream trong môi trường hiện tại, nhưng không thay thế review học thuật độc lập hoặc benchmark so sánh phiên bản có kiểm soát.
+
+### Thay đổi và bằng chứng so với mốc 27/11
+
+| Hạng mục | Kết quả xác minh | Giới hạn |
+|---|---|---|
+| Cohort BB84 | Đọc `data/raw/qkd_20261019T1509*.csv`: 140 file, 140 dòng, 1 dòng/file, một schema, 14 setting × 10 trial. Có 140 run ID và seed duy nhất, không trùng `(seed, configuration)`, không thiếu trường bắt buộc và không lỗi các bất biến `received + lost = n_signals`, `error_bits ≤ sifted_bits ≤ received_signals`, QBER/sifted fraction. | CSV không gắn mã commit/hash của producer; tái tính xác nhận số liệu chứ không xác nhận provenance của mã đã tạo chúng. |
+| Đối chiếu kết quả | Mean QBER của sáu setting Eve và năm setting noise khớp bảng trong [báo cáo BB84](../reports/QKD_BB84_EXPERIMENT.md) khi làm tròn 6 chữ số. Với loss 0/0,1/0,3/0,5/0,8, mean sifted fraction là 0,499788/0,449430/0,349431/0,249090/0,099929; mean received fraction tương ứng là 1,000000/0,899831/0,699848/0,499447/0,199682. | Mỗi setting chỉ có 10 trial; đây là mô phỏng bit/basis cổ điển, không phải số đo phần cứng QKD hay bằng chứng an toàn. |
+| Notebook đối chiếu | Tạo [bb84_cohort_review.ipynb](../reports/bb84_cohort_review.ipynb) với kiểm tra dữ liệu, tổng hợp mean ± sample SD và biểu đồ observed-vs-expectation. Ba code cell đã chạy qua `.venv` Python 3.14.2; kiểm tra khẳng định 140 row, 14 setting, 0 lỗi integrity. | Notebook tool trong phiên không render output cell; người mở notebook cần chạy để thấy inline chart/output. Không sửa raw BB84/PNG; benchmark ML-KEM tạo riêng một CSV raw mới. |
+| ML-KEM backend và benchmark | Extra `.[mlkem]` cài `pqcrypto 1.0.0`; module `pqcrypto.kem.ml_kem_768` có `keygen/encaps/decaps`, capability check/shared-secret round trip đạt. Run `mlkem_20261208T144927_f18a565f`: 50 warm-up, 1.000 mẫu cho mỗi thao tác, 3.000 rows, Python 3.14.2, `Windows-10-10.0.19043-SP0`. Median/p95 nearest-rank (µs): keygen 55,2/66,9; encaps 66,7/82,1; decaps 85,9/102,3. Tính lại từ `latency_us` khớp số trong CSV; kích thước khớp 1.184/2.400/1.088/32 byte. | Raw CSV bị ignore và chỉ có trong workspace. Không so sánh trực tiếp với lịch sử `pqcrypto 0.4.0`/Python 3.13.14/Windows build 26200; backend/runtime/platform khác nhau, không thể quy chênh lệch latency cho một thay đổi duy nhất. Đây là primitive timing, không phải handshake. |
+| Kiểm thử | `.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider`: **75 passed, 0 skipped** trong 6,85 giây sau khi cài optional extra. | Kết quả chỉ xác nhận test trên checkout/môi trường này; không phải security audit. |
+| GitHub/Git | `feature/qkd` và `origin/feature/qkd` ở `5e54b6f`; `origin/main` ở `1a2869b` (PR #11). Không có PR mở khi kiểm tra; worktree sạch trước khi bắt đầu và không commit/push trong phiên. | Nhánh `10_11_completing-project` (`aae3d72`) dựa trên mốc cũ `024669e`, cần review/chọn lọc nếu muốn dùng; không tự nhập nhánh. |
+
+### Việc tiếp theo
+
+1. Nhờ reviewer khác kiểm tra mô hình BB84, công thức kỳ vọng, nguồn tham khảo và giới hạn claim; đánh dấu đây là review khoa học riêng, không gộp với việc tái tính CSV.
+2. Nếu cần so sánh ML-KEM giữa phiên bản, thiết kế phép đo cùng runtime/platform, lặp độc lập và lưu mỗi raw run; không kết luận benchmark 08/12 nhanh hơn các phép đo lịch sử khác môi trường.
+3. Gắn provenance nguồn/config/code với từng bảng và hình cũ, hoặc giữ rõ trạng thái chưa xác minh; chốt chính sách artifact với nhóm.
+4. Chạy notebook trong VS Code để lưu/hiển thị kết quả trực quan nếu cần phát hành báo cáo có hình.
+
 ## Tuần 11 · cập nhật đến 27/11/2026
 
 **Từ mốc 24/11, nhóm đã lưu các sửa đổi phân tích của tuần 10 trên nhánh riêng, gỡ fixture pytest khỏi Git trên nhánh trade-offs và có thêm một raw CSV BB84 ngày 27/11.** Việc đối chiếu tuần này xác nhận các số latency ML-KEM từ ba CSV tháng 10 và đầu tháng 11. Chưa có raw của một benchmark ML-KEM mới trong kỳ 25–27/11. Các số liệu và run ID đầy đủ nằm trong [ngữ cảnh dự án](PROJECT_CONTEXT.md).
