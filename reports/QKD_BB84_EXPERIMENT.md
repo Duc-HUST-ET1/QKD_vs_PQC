@@ -1,6 +1,6 @@
 # Báo cáo thí nghiệm BB84 (QKD)
 
-**Trạng thái:** kết quả mô phỏng đã được tái tính từ 140 raw CSV ngày 08/12/2026; vẫn chờ thành viên khác review khoa học.
+**Trạng thái:** kết quả mô phỏng đã được tái tính từ 140 raw CSV ngày 08/12/2026; Codex đã thực hiện AI desk review công thức/claim ngày 15/12 theo ủy quyền chủ dự án. Đây không phải human peer review, security audit hay chứng nhận QKD.
 **Phạm vi:** mô phỏng BB84 giáo dục dạng bit/basis; không phải triển khai QKD hoặc khóa bí mật an toàn.
 
 ## Mục tiêu và phương pháp
@@ -114,13 +114,13 @@ trong loss sweep có QBER 0 do Eve và channel noise bằng 0.
 - Kiểm tra CSV: 140 run ID và seed duy nhất; mỗi row có `received + lost = n_signals`,
   `error_bits <= sifted_bits <= received_signals`, các fraction/QBER khớp công thức.
 
-## Đối chiếu độc lập ngày 08/12/2026
+## Đối chiếu từ raw cohort ngày 08/12/2026
 
 Đọc chỉ cohort `data/raw/qkd_20261019T1509*.csv` (140 file), không sinh hoặc sửa dữ liệu. Tái tính từ raw xác nhận 140 row, một schema, 14 setting × 10 trial, không thiếu trường bắt buộc, không trùng run ID/seed/configuration và không có sai lệch ở các bất biến số đếm, QBER hoặc sifted fraction. Mean và sample SD trong các bảng Eve, noise và loss ở trên khớp khi làm tròn 6 chữ số.
 
 Notebook tái lập và biểu đồ đối chiếu là [bb84_cohort_review.ipynb](./bb84_cohort_review.ipynb). Các cell được kiểm tra bằng `.venv` Python 3.14.2; công cụ notebook VS Code không render output trong phiên rà soát, vì vậy người dùng cần mở và chạy notebook để xem hình inline.
 
-**Giới hạn review:** CSV không ghi commit/hash của code producer. Đối chiếu này xác nhận tính nhất quán số học và khả năng tái tính bảng, không xác nhận provenance mã, không thay thế review độc lập của mô hình/nguồn học thuật, và không biến mô phỏng cổ điển thành bằng chứng về QKD vật lý hay khóa bí mật an toàn.
+**Giới hạn review:** CSV không ghi commit/hash của code producer. Đối chiếu này xác nhận tính nhất quán số học và khả năng tái tính bảng, không xác nhận provenance mã, và không biến mô phỏng cổ điển thành bằng chứng về QKD vật lý hay khóa bí mật an toàn. Desk review ngày 15/12 kiểm tra operation order, công thức kỳ vọng, cách giới hạn ngưỡng 0,11 và nguồn tham khảo; đây không phải human peer review hay security audit.
 
 ## Schema, provenance và lưu trữ
 

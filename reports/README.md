@@ -7,8 +7,9 @@ tự động vẫn thuộc `data/raw/`, `data/processed/` và `figures/`; không
 ## Báo cáo QKD
 
 [Báo cáo thí nghiệm BB84](QKD_BB84_EXPERIMENT.md) ghi phương pháp, cấu hình, thống kê quan sát và
-trạng thái kiểm thử của batch sinh ngày 2026-10-19. Bản này được tạo từ output thực nhưng vẫn
-đang chờ review độc lập của nhóm.
+trạng thái kiểm thử của batch sinh ngày 2026-10-19. Bản này được tái tính từ output thực và có AI
+desk review ngày 15/12/2026 theo ủy quyền của chủ dự án; phần review này
+không phải human peer review hay security audit.
 
 ## Báo cáo tích hợp
 
@@ -22,3 +23,10 @@ kiểm thử, mức độ đáp ứng câu hỏi nghiên cứu và các việc c
 
 [Báo cáo tiến độ ngày 08/12/2026](PROGRESS_REPORT_2026-12-08.md) cập nhật đối chiếu cohort BB84,
 benchmark ML-KEM-768 mới, kiểm thử và các giới hạn/việc còn mở tại checkout `5e54b6f`.
+
+[Báo cáo rà soát ngày 15/12/2026](PROGRESS_REPORT_2026-12-15.md) ghi tình trạng hiện tại và
+phạm vi AI desk review được chủ dự án yêu cầu.
+
+[Báo cáo so sánh QKD/PQC](COMPARISON_QKD_PQC.md) trả lời ba trục nghiên cứu, không xếp hạng
+nhanh/chậm. [Kiểm kê provenance artifact](ARTIFACT_PROVENANCE_2026-12-15.md) phân loại các
+comparison CSV/PNG lịch sử được Git theo dõi và giới hạn nguồn của chúng.

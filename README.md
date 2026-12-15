@@ -140,7 +140,10 @@ từ phiên bản OpenSSL.
 - [Phạm vi dự án](docs/PROJECT_SCOPE.md)
 - [Mô hình đe dọa](docs/THREAT_MODEL.md)
 - [Tài liệu tham khảo](docs/REFERENCES.md)
-- [Báo cáo thí nghiệm BB84](reports/QKD_BB84_EXPERIMENT.md) (đang chờ review)
+- [Báo cáo thí nghiệm BB84](reports/QKD_BB84_EXPERIMENT.md) (đã có AI desk review; xem báo cáo 15/12)
+- [Báo cáo rà soát tiến độ 15/12/2026](reports/PROGRESS_REPORT_2026-12-15.md)
+- [So sánh QKD/PQC theo câu hỏi nghiên cứu](reports/COMPARISON_QKD_PQC.md)
+- [Kiểm kê provenance artifact](reports/ARTIFACT_PROVENANCE_2026-12-15.md)
 
 ## Thứ tự đọc đề xuất
 
