@@ -1,10 +1,12 @@
-# Báo cáo rà soát tiến độ QKD_vs_PQC
+# Báo cáo tiến độ tuần QKD_vs_PQC
 
-**Ngày rà soát:** 15/12/2026
+**Kỳ báo cáo:** 09–15/12/2026
+**Ngày lập:** 15/12/2026
 **Mốc dữ liệu/thí nghiệm gần nhất:** 08/12/2026
+**Hoạt động xác nhận trong kỳ:** rà soát câu hỏi nghiên cứu, đối chiếu bằng chứng và giới hạn, hoàn thiện báo cáo so sánh QKD/PQC và kiểm kê provenance artifact ngày 15/12. Không ghi nhận lần chạy benchmark hay test mới trong kỳ.
 **Nhánh/HEAD:** `feature/qkd` / `1413a62ac644cf9776942b3516054cb41d613f29`
 **PR mở:** 0 theo GitHub PR search
-**Worktree khi tiếp tục rà soát:** có thay đổi tài liệu chưa commit từ phần rà soát trước trong cùng phiên; không có thay đổi mã nguồn hoặc dữ liệu.
+**Worktree tại thời điểm lập báo cáo:** có thay đổi tài liệu chưa commit từ phần rà soát trước trong cùng phiên; không có thay đổi mã nguồn hoặc dữ liệu.
 
 ## Câu hỏi nghiên cứu
 
@@ -38,7 +40,7 @@ Chủ dự án xác nhận từ nay tự thực hiện dự án và ủy quyền
 - GitHub không có PR mở tại thời điểm tra cứu.
 - Các nhánh remote `feature/model`, `feature/mlkem-benchmark`, `feature/analysis-plots`, `feature/complete`, `integration/pipeline`, `feature/system-tradeoffs` và `feature/qkd` đều là tổ tiên của checkout hiện tại. `10_11_completing-project` ở `aae3d72` chưa được hợp nhất và dựa trên lịch sử cũ; cần review riêng trước khi dùng.
 - Không còn `.pytest-tmp/` được Git theo dõi. Bốn comparison CSV và bốn PNG vẫn tracked; giữ nguyên file. Hash, Git history và khả năng truy xuất nguồn được phân loại trong [audit provenance](ARTIFACT_PROVENANCE_2026-12-15.md); các số legacy thiếu raw/config đầy đủ không dùng cho kết quả chính.
-- Không commit hoặc push trong đợt rà soát.
+- Không commit hoặc push trong kỳ báo cáo.
 
 ## Kết luận trong phạm vi dự án
 

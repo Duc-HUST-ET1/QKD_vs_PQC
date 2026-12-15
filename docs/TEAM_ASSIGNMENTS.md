@@ -21,7 +21,7 @@ viên nào phải chờ họp trực tiếp để bắt đầu phần việc đ�
    hình được ghi rõ; QBER/thống kê đúng; ngưỡng 0.11 chỉ là minh họa, không khẳng định an toàn.
 9. **Phụ thuộc:** API `QKDConfig`, output `BB84Result` và CSV của Thành viên 5; API input CSV của
    Thành viên 3.
-10. **Checklist trạng thái tại 15/12/2026:** [x] Tái lập; [x] noise/Eve; [x] zero-sift; [x] schema; [x] test; [x] docs; [x] AI desk review theo ủy quyền chủ dự án. CSV thiếu hash producer; xem giới hạn trong [báo cáo 15/12](../reports/PROGRESS_REPORT_2026-12-15.md).
+10. **Checklist trạng thái tại 15/12/2026:** [x] Tái lập; [x] noise/Eve; [x] zero-sift; [x] schema; [x] test; [x] docs; [x] AI desk review theo ủy quyền chủ dự án. CSV thiếu hash producer; xem giới hạn trong [báo cáo tuần 09–15/12](../reports/PROGRESS_REPORT_2026-12-15.md).
 
 ## Thành viên 2 — Benchmark ML-KEM-768 / PQC
 
@@ -101,7 +101,7 @@ viên nào phải chờ họp trực tiếp để bắt đầu phần việc đ�
    vừa tạo trong pipeline; raw không bị overwrite; output path relative.
 9. **Phụ thuộc:** Tất cả các workstream, nhưng từng thành viên có thể phát triển độc lập theo API
    đã ghi.
-10. **Checklist trạng thái tại 15/12/2026:** [x] config validation; [x] CLI/status; [x] CSV interfaces; [x] suite theo bằng chứng ngày 08/12; [x] docs; [x] không thấy `.pytest-tmp/` hoặc raw CSV được Git theo dõi; [x] chính sách artifact được chủ dự án chọn: giữ nguyên file tracked, loại metrics thiếu provenance khỏi kết quả hiện hành. Xem [báo cáo 15/12](../reports/PROGRESS_REPORT_2026-12-15.md).
+10. **Checklist trạng thái tại 15/12/2026:** [x] config validation; [x] CLI/status; [x] CSV interfaces; [x] suite theo bằng chứng ngày 08/12; [x] docs; [x] không thấy `.pytest-tmp/` hoặc raw CSV được Git theo dõi; [x] chính sách artifact được chủ dự án chọn: giữ nguyên file tracked, loại metrics thiếu provenance khỏi kết quả hiện hành. Xem [báo cáo tuần 09–15/12](../reports/PROGRESS_REPORT_2026-12-15.md).
 
 ## Thay đổi dùng chung và bàn giao
 

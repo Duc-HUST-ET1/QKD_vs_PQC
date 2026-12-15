@@ -1,6 +1,8 @@
 # Nhật ký tiến độ QKD_vs_PQC
 
-## Mốc rà soát ngày 15/12/2026
+## Mốc tuần 09–15/12/2026
+
+**Báo cáo tuần 09–15/12:** [báo cáo tiến độ tuần](../reports/PROGRESS_REPORT_2026-12-15.md). Trong kỳ xác nhận hoạt động rà soát tài liệu và provenance vào 15/12; benchmark/test gần nhất vẫn là bằng chứng ngày 08/12, không chạy mới trong kỳ.
 
 **Đã đối chiếu câu hỏi nghiên cứu với README, cập nhật trạng thái Git/PR và rà theo năm workstream.** Câu hỏi dự án vẫn có ba phần: khác biệt giả định bảo mật; hiệu năng thiết lập khóa có thể đo; và ảnh hưởng của yêu cầu hạ tầng đến mức phù hợp triển khai. Không có dữ liệu mới về benchmark hay raw CSV trong lần cập nhật tài liệu này.
 

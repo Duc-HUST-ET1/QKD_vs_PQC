@@ -24,7 +24,7 @@ kiểm thử, mức độ đáp ứng câu hỏi nghiên cứu và các việc c
 [Báo cáo tiến độ ngày 08/12/2026](PROGRESS_REPORT_2026-12-08.md) cập nhật đối chiếu cohort BB84,
 benchmark ML-KEM-768 mới, kiểm thử và các giới hạn/việc còn mở tại checkout `5e54b6f`.
 
-[Báo cáo rà soát ngày 15/12/2026](PROGRESS_REPORT_2026-12-15.md) ghi tình trạng hiện tại và
+[Báo cáo tiến độ tuần 09–15/12/2026](PROGRESS_REPORT_2026-12-15.md) ghi hoạt động xác nhận trong kỳ, tình trạng hiện tại và
 phạm vi AI desk review được chủ dự án yêu cầu.
 
 [Báo cáo so sánh QKD/PQC](COMPARISON_QKD_PQC.md) trả lời ba trục nghiên cứu, không xếp hạng
