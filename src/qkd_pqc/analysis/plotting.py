@@ -207,7 +207,7 @@ def _save_summary_plot(
     axis.errorbar(x_values, means, yerr=deviations, fmt="o-", capsize=3)
     axis.set_xlabel(x_label)
     axis.set_ylabel(y_label)
-    axis.set_title(f"{title} (mean ± 1 SD; {sample_label})")
+    axis.set_title(f"{title}\nMean ± 1 SD ({sample_label})")
     axis.grid(True, alpha=0.3)
     figure.tight_layout()
     figure.savefig(path, dpi=150)

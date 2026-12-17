@@ -1,5 +1,7 @@
 # So sánh QKD/BB84 và PQC/ML-KEM-768
 
+Các số đo trong tài liệu này thuộc mốc tổng hợp 15/12/2026. [Mốc chốt kỹ thuật 17/12](../docs/PROGRESS_LOG.md#mốc-chốt-kỹ-thuật-ngày-17122026) ghi số liệu tái lập, thống kê ML-KEM-768 trên Linux và vị trí gói bằng chứng kèm CSV gốc để dùng cho báo cáo cuối kỳ.
+
 ## Câu hỏi và phạm vi
 
 Câu hỏi của dự án là QKD và PQC khác nhau thế nào về giả định bảo mật, hiệu năng thiết lập khóa và yêu cầu hạ tầng. Báo cáo này so sánh ba trục đó. Nó không xếp hạng bên nào nhanh hơn hoặc phù hợp hơn nói chung.

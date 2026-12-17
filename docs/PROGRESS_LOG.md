@@ -1,5 +1,20 @@
 # Nhật ký tiến độ QKD_vs_PQC
 
+## Mốc chốt kỹ thuật ngày 17/12/2026
+
+**Trạng thái:** Hoàn thành kiểm thử, tái lập thí nghiệm và đóng gói bằng chứng trong phạm vi đề tài. Bước tiếp theo là viết báo cáo cuối kỳ. So với ngày 15/12, mốc này bổ sung dữ liệu gốc, hình và kết quả kiểm thử của checkout hiện tại, đồng thời sửa tiêu đề hình BB84 bị cắt khi xuất PNG.
+
+| Hạng mục | Bằng chứng đã đối chiếu |
+|---|---|
+| Git và PR | Worktree bắt đầu sạch ở `feature/qkd` @ `37147602d0bb1764166be910a29550f40b09c3c5`, khớp `main` và các ref remote-tracking tương ứng. [PR #13](https://github.com/Duc-HUST-ET1/QKD_vs_PQC/pull/13) đã merge ngày 15/12. GitHub trả 0 PR mở. Đã rà commit `aae3d72` của nhánh cũ `10_11_completing-project`. Phân nhóm theo runtime và khử trùng mẫu đã có trong `HEAD`. Đề xuất xóa hình cũ và cách xử lý CSV thiếu metadata của nhánh cũ không cần cho lượt chạy cô lập dùng metadata đầy đủ. Không commit, push hoặc nhập nhánh. |
+| Môi trường và kiểm thử | CPython 3.12.16, Ubuntu 22.04.5 LTS x86_64/glibc 2.35, Intel Core i5-1135G7, `pqcrypto 1.0.0`, PyYAML 6.0.5, Matplotlib 3.11.2 và pytest 9.2.0. `python -m pytest -q -p no:cacheprovider` đạt **75 passed, 0 skipped**, lần đầu 6,28 giây và lần cuối sau sửa tiêu đề 5,63 giây. Capability check và kiểm tra shared-secret round trip đạt. |
+| Pipeline tích hợp | `python scripts/run_all.py --sweep --config reports/generated/verification-2026-12-17/experiment_config.yaml` hoàn tất cả bốn bước. Config giữ nguyên tham số thí nghiệm mặc định và chuyển cả ba đường dẫn đầu ra vào thư mục riêng. Analysis dùng đúng 140 CSV sweep và 1 CSV ML-KEM. Run BB84 đơn nằm ngoài sweep. Pipeline sinh 5 PNG và bảng `comparison_20261217T153025_93269d15.csv`. |
+| BB84 | 140 trial thuộc 14 setting × 10, 100.000 tín hiệu/trial, lịch seed tính từ seed khởi đầu 42. Đối chiếu run ID, seed/cấu hình, số gửi/nhận/mất, số sifted/lỗi, các tỷ lệ và thời gian vòng lặp. Cả 37 giá trị tổng hợp trong bảng Eve/noise/loss ngày 19/10 khớp sau khi làm tròn 6 chữ số thập phân. Đây là lần tái lập ngày 17/12 với CSV và run ID mới. Kho hiện tại thiếu raw của đợt 19/10. |
+| ML-KEM-768 | Run `mlkem_20261217T153024_62ab05bc` có 50 warm-up và 3.000 mẫu latency, 1.000 mẫu mỗi thao tác. Đọc lại từng mẫu xác nhận median/p95 nearest-rank (µs): key generation 59,866/67,998, encapsulation 71,842/80,529, decapsulation 87,777/98,252. Thống kê khớp cả raw và bảng comparison. Run Windows ngày 08/12 được ghi riêng do khác môi trường. |
+| Hình và provenance | Đã ngắt thông tin mean ± 1 SD và cỡ mẫu sang dòng riêng để tiêu đề BB84 hiển thị đủ. Vẽ lại từ đúng CSV của pipeline và xác nhận bảng comparison tái sinh khớp từng byte với bảng đã lưu. Gói local `reports/generated/verification-2026-12-17.zip` chứa raw, hình, bảng, config, phiên bản dependency, bản vá tạo hình, mã đối chiếu, log đã lược bỏ đường dẫn cá nhân và manifest SHA-256. Bốn CSV comparison và bốn PNG lịch sử vẫn nguyên trạng. Hash của bốn PNG khớp kiểm kê 15/12 và bốn CSV khớp Git blob. Hash CSV trong kiểm kê khớp với cùng dữ liệu khi biểu diễn xuống dòng CRLF. |
+
+**Giới hạn dùng cho báo cáo:** QBER và sifted fraction mô tả mô phỏng bit/basis cổ điển. Thời gian BB84 đo vòng lặp Python. Latency ML-KEM đo ba thao tác cục bộ, theo từng môi trường. Dữ liệu dự án chưa bao gồm handshake mạng, secret-key rate trên phần cứng, hoặc phép đo chi phí, khoảng cách và hiệu quả triển khai tại một địa điểm cụ thể. Phân tích định tính về bảo mật, xác thực và hạ tầng nằm trong [báo cáo so sánh](../reports/COMPARISON_QKD_PQC.md) và [mô hình đe dọa](THREAT_MODEL.md).
+
 ## Mốc tuần 09–15/12/2026
 
 **Báo cáo tuần 09–15/12:** [báo cáo tiến độ tuần](../reports/PROGRESS_REPORT_2026-12-15.md). Trong kỳ xác nhận hoạt động rà soát tài liệu và provenance vào 15/12; benchmark/test gần nhất vẫn là bằng chứng ngày 08/12, không chạy mới trong kỳ.
