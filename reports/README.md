@@ -18,6 +18,8 @@ benchmark ML-KEM-768 đầu tiên có CSV raw, các vấn đề phát hiện và
 
 ## Báo cáo tiến độ
 
+[Mốc chốt kỹ thuật ngày 17/12/2026](../docs/PROGRESS_LOG.md#mốc-chốt-kỹ-thuật-ngày-17122026) ghi kết quả kiểm thử và lần tái lập đầy đủ trên Linux. Gói bằng chứng local `reports/generated/verification-2026-12-17.zip` có CSV gốc, hình và manifest truy xuất nguồn để viết báo cáo cuối kỳ.
+
 [Báo cáo tiến độ tuần 17–24/11/2026](PROGRESS_REPORT_2026-11-24.md) tổng hợp thay đổi,
 kiểm thử, mức độ đáp ứng câu hỏi nghiên cứu và các việc còn mở tại commit `c8166f7`.
 
