@@ -15,8 +15,10 @@ scripts/run_analysis.py
 scripts/run_pqc_benchmark.py
 scripts/run_qkd.py
 scripts/run_qkd_experiment.py
+scripts/run_slide_analysis.py
 src/qkd_pqc/
   analysis/plotting.py
+  analysis/slide_figures.py
   common/csv_utils.py
   common/metadata.py
   config.py
@@ -24,6 +26,7 @@ src/qkd_pqc/
   pqc/mlkem_benchmark.py
   qkd/bb84_simulator.py
   qkd/experiment.py
+  qkd/joint_sweep.py
   system/tradeoff_analysis.py
 tests/test_bb84.py
 tests/test_qkd_experiment.py
@@ -32,6 +35,7 @@ tests/test_csv_utils.py
 tests/test_mlkem_benchmark.py
 tests/test_plotting.py
 tests/test_tradeoff_analysis.py
+tests/test_slide_analysis.py
 ```
 
 ## Quy ước thư mục
@@ -65,6 +69,8 @@ do workstream khác cung cấp.
 | `scripts/run_pqc_benchmark.py` | CLI tùy chọn benchmark, mã 2 khi không sẵn implementation | Thành viên 2 |
 | `src/qkd_pqc/analysis/plotting.py` | Đọc và kiểm tra CSV, vẽ QKD/PQC, ghi bảng comparison | Thành viên 3 |
 | `scripts/run_analysis.py` | Tìm các CSV theo tiền tố trong raw, gọi phân tích | Thành viên 3 |
+| `src/qkd_pqc/qkd/joint_sweep.py` | Quét đồng thời Eve × nhiễu và công thức QBER kỳ vọng | Thành viên 1 |
+| `src/qkd_pqc/analysis/slide_figures.py`, `scripts/run_slide_analysis.py` | Thống kê và hình cho slide, chỉ đọc từ CSV đo được | Thành viên 3 |
 | `src/qkd_pqc/system/tradeoff_analysis.py` | `TradeoffItem`, nhận định định tính và metric cung cấp | Thành viên 4 |
 | `docs/THREAT_MODEL.md`, `docs/REFERENCES.md` | Giả định, giới hạn bảo mật và nguồn | Thành viên 4, phối hợp nội dung |
 | `src/qkd_pqc/config.py` | Dataclass và validation YAML | Thành viên 5 quản lý; schema dùng chung, cần PR |

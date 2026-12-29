@@ -19,6 +19,7 @@ reports/generated/*
 
 # Local editor and operating-system files.
 .vscode/
+LTMM_Report
 .idea/
 .DS_Store
 Thumbs.db

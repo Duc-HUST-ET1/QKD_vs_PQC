@@ -1,5 +1,34 @@
 # Nhật ký tiến độ QKD_vs_PQC
 
+## Mốc bổ sung phân tích và slide thuyết trình ngày 30/12/2026
+
+**Trạng thái:** Đã thêm mã đo và vẽ cho phần trình bày, chạy thêm hai phép đo và chỉnh một bản sao của bộ slide. Chưa commit hoặc push. So với mốc 17/12, mốc này có thêm thí nghiệm quét đồng thời Eve và nhiễu và một lượt benchmark ML-KEM thứ hai; số liệu của báo cáo cuối kỳ giữ nguyên.
+
+| Hạng mục | Bằng chứng |
+|---|---|
+| Mã mới | `src/qkd_pqc/qkd/joint_sweep.py`, `src/qkd_pqc/analysis/slide_figures.py`, `scripts/run_slide_analysis.py`, `tests/test_slide_analysis.py`. Không đổi schema CSV hoặc config dùng chung. |
+| Kiểm thử | CPython 3.12.16, Linux 6.8.0-163-generic x86_64. `python -m pytest -q -p no:cacheprovider`: 75 passed trước thay đổi, **82 passed, 0 skipped** sau thay đổi. |
+| Quét Eve × nhiễu | p ∈ {0; 0,25; 0,5; 0,75; 1}, e ∈ {0; 0,05; 0,1}, loss 0, 10 trial/setting, 100.000 tín hiệu/trial, seed từ 1042; 150 CSV, chạy ngày 29/12 (UTC). QBER trung bình: e=0,1 và p=0 là 10,012%; e=0,05 và p=0,25 là 10,673%. |
+| ML-KEM lượt hai | Run `mlkem_20261229T175123_0c73abf9`, 50 warm-up, 1.000 mẫu/thao tác, `pqcrypto 1.0.0`, cùng CPU i5-1135G7, kernel 6.8.0-163 (lượt 17/12 dùng 7.2.5). Median/p95 (µs): keygen 63,295/83,654; encaps 75,582/103,418; decaps 92,634/123,656. Thứ tự ba thao tác giữ nguyên; median cao hơn lượt 17/12 khoảng 5–6%, p95 cao hơn 23–28%. Chưa tách được nguyên nhân. |
+| Tái lập | Chạy lại toàn bộ sweep mặc định vào thư mục tạm cho mean QBER trùng với cohort 17/12 ở mọi setting. Gói 17/12 còn khớp `SHA256SUMS`. |
+| Đầu ra local | `reports/generated/slides-2026-12-30/` (Git ignore): raw của hai phép đo mới, `summary.json` kèm SHA-256 của đầu vào và hình. Số liệu BB84 một trục và ML-KEM lượt một trên slide lấy từ gói 17/12. |
+| Slide | Bản sao đã chỉnh có 28 slide chính và 2 slide dự phòng (phần cơ chế hai giao thức, cơ chế bảo mật và thuật toán trong mã nguồn được vẽ thành lưu đồ), ghi chú người nói khớp `Noi_dung_thuyet_trinh_Nhom_12.md`. File gốc không đổi. Hai file `.pptx` chứa mã sinh viên nên không đưa vào Git. Đã kiểm tra cấu trúc file và xem bản render bằng LibreOffice; chưa mở bằng Microsoft PowerPoint. |
+
+Lệnh tạo lại hình:
+
+```bash
+python scripts/run_slide_analysis.py --output reports/generated/slides-2026-12-30 \
+  --baseline-raw reports/generated/verification-2026-12-17/raw \
+  --repeat-raw reports/generated/slides-2026-12-30/raw/repeat \
+  --figures figures/slides
+```
+
+PNG nằm ở `figures/slides/` (Git ignore). Mỗi slide đồ thị có link tương đối tới đúng file, nên bản `.pptx` cần đặt ở thư mục gốc repo thì link mới mở được.
+
+**Đường cận khóa bí mật:** slide có thêm hình `bb84_secret_fraction.png` tính `r = 1 − 2h(Q)` (Shor–Preskill, tiệm cận, đơn photon lý tưởng) tại QBER đo được: p = 0,1 cho r ≈ 0,66; p = 0,25 cho r ≈ 0,33; p = 0,5 cho r = 0. Đây là tính lý thuyết; mô phỏng không thực hiện hòa giải lỗi hoặc khuếch đại riêng tư. Lưu đồ KeyGen/Encaps/Decaps trên slide tóm lược FIPS 203, không phải mã của dự án.
+
+**Giới hạn:** Các mốc vượt ngưỡng 11% (p ≈ 44%, 27%, 5% với e = 0; 0,05; 0,1) tính từ công thức kỳ vọng `e + (1−2e)p/4`, ngưỡng chỉ mang tính minh họa. Phần động cơ (thuật toán Shor) và ML-DSA/FIPS 204 trên slide không có trong báo cáo cuối kỳ. **Việc tiếp theo:** nhóm duyệt slide, tập trình bày và quyết định có commit mã mới hay không.
+
 ## Mốc chốt kỹ thuật ngày 17/12/2026
 
 **Trạng thái:** Hoàn thành kiểm thử, tái lập thí nghiệm và đóng gói bằng chứng trong phạm vi đề tài. Bước tiếp theo là viết báo cáo cuối kỳ. So với ngày 15/12, mốc này bổ sung dữ liệu gốc, hình và kết quả kiểm thử của checkout hiện tại, đồng thời sửa tiêu đề hình BB84 bị cắt khi xuất PNG.

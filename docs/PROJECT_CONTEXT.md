@@ -2,7 +2,13 @@
 
 **Cập nhật ngày 17/12/2026 cho Nhóm 12, học phần Lý thuyết mật mã, Đại học Bách khoa Hà Nội.** Đề tài *Quantum Key Distribution versus Post-Quantum Cryptography: Security Models and System Trade-offs* xem xét ba câu hỏi liên quan đến giả định bảo mật, hiệu năng có thể đo khi thiết lập khóa và yêu cầu hạ tầng triển khai. Repository cung cấp một mô phỏng BB84 cổ điển và một benchmark primitive ML-KEM-768. Đọc [quy tắc làm việc](../AGENTS.md), [phạm vi](PROJECT_SCOPE.md) và [nhật ký tiến độ](PROGRESS_LOG.md) trước khi tiếp tục.
 
-## Trạng thái hiện tại ngày 17/12/2026
+## Bổ sung ngày 30/12/2026: phân tích cho phần thuyết trình
+
+- Có thêm quét đồng thời Eve × nhiễu (15 setting × 10 trial) và một lượt ML-KEM-768 thứ hai, dùng cho slide và không nằm trong báo cáo cuối kỳ. `scripts/run_slide_analysis.py` đo (hoặc đọc lại) CSV rồi vẽ toàn bộ hình trên slide. Raw và `summary.json` ở `reports/generated/slides-2026-12-30/`, hình ở `figures/slides/` (cả hai local).
+- Suite hiện đạt **82 passed, 0 skipped**. Mã, test và tài liệu mới đang ở worktree, chưa commit hoặc push. Chi tiết và giới hạn trong [mốc 30/12 của nhật ký](PROGRESS_LOG.md#mốc-bổ-sung-phân-tích-và-slide-thuyết-trình-ngày-30122026).
+- Bộ slide chỉnh sửa chỉ có ở máy local, chứa mã sinh viên nên không đưa vào Git. Kịch bản nói ở `Noi_dung_thuyet_trinh_Nhom_12.md`.
+
+## Trạng thái ngày 17/12/2026
 
 - Phần kỹ thuật và thực nghiệm đã hoàn tất theo phạm vi đề tài. [Báo cáo so sánh ngày 15/12](../reports/COMPARISON_QKD_PQC.md) cung cấp lập luận cho ba trục. Dùng [mốc 17/12 trong nhật ký](PROGRESS_LOG.md#mốc-chốt-kỹ-thuật-ngày-17122026) và gói bằng chứng bên dưới cho số liệu có CSV gốc trong workspace hiện tại. Bước tiếp theo là viết báo cáo cuối kỳ.
 - Checkout `feature/qkd`, `main` và các ref remote-tracking `origin/feature/qkd`, `origin/main` cùng ở `37147602d0bb1764166be910a29550f40b09c3c5` khi chốt. [PR #13](https://github.com/Duc-HUST-ET1/QKD_vs_PQC/pull/13) đã merge ngày 15/12. Tra cứu ngày 17/12 trả về 0 PR mở. Đã rà nhánh `10_11_completing-project` (`aae3d72`) và xác định không cần nhập nhánh cho phạm vi hiện tại. Thay đổi mã duy nhất là ngắt dòng cho tiêu đề hình BB84 để hiện đủ cỡ mẫu và định nghĩa thanh sai số. Thay đổi đó và tài liệu đang ở worktree, chưa commit hoặc push.
